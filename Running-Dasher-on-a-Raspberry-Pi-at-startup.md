@@ -15,7 +15,7 @@ Now you'll need to modify the top of the file. Here's an example:
 ```sh
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides: homebridge
+# Provides: dasher
 # Required-Start:    $network $remote_fs $syslog
 # Required-Stop:     $remote_fs $syslog
 # Default-Start:     2 3 4 5
