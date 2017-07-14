@@ -1,4 +1,4 @@
-## Running Dasher on Bootup
+## Running Dasher on Bootup with init.d
 
 If you would like your Pi to start up Dasher automatically on reboot, you will need to install an "init script". This free [init script template](https://github.com/fhd/init-script-template) is a great place to start.
 
@@ -49,4 +49,25 @@ To view the running logs, you can `tail` the output log or error log:
 ```sh
 tail -f /var/log/dasher.log
 tail -f /var/log/dasher.err
+```
+
+## Running Dasher on Bootup with SystemD, example systemd unit file
+```
+[Unit]
+Description=Dasher
+After=network.target
+
+[Service]
+Type=simple
+#user with access to dasher files
+User=root
+WorkingDirectory=/home/pi/dasher
+#user which npm to determine correct location of NPM
+ExecStart=/usr/local/bin/npm run start
+Restart=on-failure
+RestartSec=10
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
 ```
