@@ -62,7 +62,7 @@ Type=simple
 #user with access to dasher files
 User=root
 WorkingDirectory=/home/pi/dasher
-#user which npm to determine correct location of NPM
+#use command "which npm" to determine correct location of NPM
 ExecStart=/usr/local/bin/npm run start
 Restart=on-failure
 RestartSec=10
