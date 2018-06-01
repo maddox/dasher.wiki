@@ -52,6 +52,12 @@ tail -f /var/log/dasher.err
 ```
 
 ## Running Dasher on Bootup with SystemD, example systemd unit file
+
+to create a systemd service, run the following commands:
+
+`sudo nano /etc/systemd/system/dasher.service`
+
+ * copy and paste the code below - save with CTRL+O.
 ```
 [Unit]
 Description=Dasher
@@ -71,3 +77,14 @@ KillMode=process
 [Install]
 WantedBy=multi-user.target
 ```
+`sudo systemctl --system daemon-reload`
+
+`sudo systemctl enable dasher`
+
+`sudo systemctl start dasher`
+
+The service should be running up now and startup on reboot.
+
+To check if everthing is working correctly use:
+
+`sudo journalctl -f -u dasher`
