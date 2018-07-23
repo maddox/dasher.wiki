@@ -70,9 +70,7 @@ User=root
 WorkingDirectory=/home/pi/dasher
 #use command "which npm" to determine correct location of NPM
 ExecStart=/usr/local/bin/npm run start
-Restart=on-failure
-RestartSec=10
-KillMode=process
+
 
 [Install]
 WantedBy=multi-user.target
